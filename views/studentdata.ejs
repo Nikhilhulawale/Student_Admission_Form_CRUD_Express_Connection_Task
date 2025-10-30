@@ -1,0 +1,47 @@
+<%- include('partials/header', { title: 'Students' }) %>
+
+<div class="card shadow-sm">
+  <div class="card-body">
+    <h3 class="card-title mb-3"> Students List</h3>
+
+    <% if (!data || data.length === 0) { %>
+      <div class="alert alert-info">No students found. <a href="/">Add one</a>.</div>
+    <% } else { %>
+      <div class="table-responsive">
+        <table class="table table-hover align-middle">
+          <thead class="table-light">
+            <tr>
+              <th>#</th>
+              <th>Full Name</th>
+              <th>DOB</th>
+              <th>Gender</th>
+              <th>Email</th>
+              <th>Mobile</th>
+              <th>Course</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <% data.forEach((s, idx) => { %>
+              <tr>
+                <td><%= idx+1 %></td>
+                <td><%= s.fullName %></td>
+                <td><%= s.dob %></td>
+                <td><%= s.gender %></td>
+                <td><%= s.email %></td>
+                <td><%= s.mobile %></td>
+                <td><%= s.course %></td>
+                <td>
+                  <a href="/edit/<%= s._id %>" class="btn btn-sm btn-outline-primary">Edit</a>
+                  <a href="/delete/<%= s._id %>" class="btn btn-sm btn-outline-danger" onclick="return confirm('Delete?')">Delete</a>
+                </td>
+              </tr>
+            <% }) %>
+          </tbody>
+        </table>
+      </div>
+    <% } %>
+  </div>
+</div>
+
+<%- include('partials/footer') %>

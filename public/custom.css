@@ -1,0 +1,5 @@
+body { font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial; background:#f8fafc; }
+.card { border-radius: 12px; }
+.navbar-brand { font-weight:700; color:#0d6efd; }
+.table-hover tbody tr:hover { background: rgba(13,110,253,0.05); }
+.form-control:focus, .form-select:focus { box-shadow: 0 0 0 0.15rem rgba(13,110,253,0.15); border-color: #0d6efd; }

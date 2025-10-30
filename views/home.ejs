@@ -1,0 +1,61 @@
+<%- include('partials/header', { title: 'Add Student' }) %>
+
+<div class="row justify-content-center">
+  <div class="col-md-8">
+    <div class="card shadow-sm">
+      <div class="card-body">
+        <h3 class="card-title mb-3"> Student Admission Form</h3>
+
+        <form action="/saveform" method="POST" novalidate>
+          <div class="row g-3">
+            <div class="col-md-6">
+              <label class="form-label">Full Name</label>
+              <input name="fullName" class="form-control" placeholder="John Doe" required>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">Date of Birth</label>
+              <input type="date" name="dob" class="form-control" required>
+            </div>
+
+            <div class="col-md-6">
+              <label class="form-label">Gender</label>
+              <select name="gender" class="form-select" required>
+                <option value="">Choose...</option>
+                <option>Male</option>
+                <option>Female</option>
+                <option>Other</option>
+              </select>
+            </div>
+
+            <div class="col-md-6">
+              <label class="form-label">Email</label>
+              <input type="email" name="email" class="form-control" placeholder="name@example.com" required>
+            </div>
+
+            <div class="col-md-6">
+              <label class="form-label">Mobile</label>
+              <input name="mobile" class="form-control" placeholder="+91xxxxxxxxxx" required>
+            </div>
+
+            <div class="col-md-6">
+              <label class="form-label">Course</label>
+              <input name="course" class="form-control" placeholder="BCA / BSc / Diploma" required>
+            </div>
+
+            <div class="col-12">
+              <label class="form-label">Address</label>
+              <textarea name="address" class="form-control" rows="3" required></textarea>
+            </div>
+
+            <div class="col-12 d-flex justify-content-end">
+              <button class="btn btn-primary">Submit Admission</button>
+            </div>
+          </div>
+        </form>
+
+      </div>
+    </div>
+  </div>
+</div>
+
+<%- include('partials/footer') %>
